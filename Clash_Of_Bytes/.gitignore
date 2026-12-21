@@ -102,3 +102,16 @@ Desktop.ini
 $RECYCLE.BIN/
 .DS_Store
 ._*
+
+# -----------------------------------------------------------------------
+# 9. Frontend Dependencies, Build Outputs & Deployment Caches
+# -----------------------------------------------------------------------
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+build/
+.vercel/
+**/.vercel/

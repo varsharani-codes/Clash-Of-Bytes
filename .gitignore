@@ -108,3 +108,16 @@ match_result.json
 jdk/
 **/jdk/
 
+# -----------------------------------------------------------------------
+# 9. Frontend Dependencies, Build Outputs & Deployment Caches
+# -----------------------------------------------------------------------
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+dist-ssr/
+**/dist-ssr/
+build/
+.vercel/
+**/.vercel/
+
