@@ -112,24 +112,14 @@ public class CaptureUIScreenshots {
         g2.dispose();
         frame.setVisible(false);
 
-        // Save in current directory
-        File out = new File(outputFileName);
+        // Save into canonical screenshots/desktop-swing/ directory
+        File outDir = new File("screenshots/desktop-swing");
+        if (!new File("screenshots").exists() && new File("../screenshots").exists()) {
+            outDir = new File("../screenshots/desktop-swing");
+        }
+        outDir.mkdirs();
+        File out = new File(outDir, outputFileName);
         ImageIO.write(img, "png", out);
         System.out.println("  -> Saved: " + out.getAbsolutePath() + " (" + out.length() + " bytes)");
-
-        // Save in root screenshots/ and Clash_Of_Bytes/screenshots/
-        File[] targetDirs = {
-            new File("screenshots"),
-            new File("Clash_Of_Bytes/screenshots"),
-            new File("../screenshots"),
-            new File("C:/Users/Varsharani/.gemini/antigravity/brain/1a3f9240-5ae9-47fe-af89-23a4dfd6eded")
-        };
-
-        for (File dir : targetDirs) {
-            if (dir.exists() && dir.isDirectory()) {
-                File dest = new File(dir, outputFileName);
-                ImageIO.write(img, "png", dest);
-            }
-        }
     }
 }

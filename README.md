@@ -150,54 +150,55 @@ Both players can press keys simultaneously on the same keyboard with full multi-
 ## 3. Project Directory Structure
 
 ```text
-Clash_Of_Bytes/
-├── 1_Computer_Graphics/                      # OpenGL C++ 2D Arcade Engine
-│   ├── main.cpp                              # WinMain entry point, 60 FPS QPC game loop
-│   ├── OpenGL_Window.cpp / .hpp              # Win32 double-buffered OpenGL context
-│   ├── CollisionSystem.hpp                   # AABB hitbox/hurtbox collision system
-│   ├── Fighter.cpp / .hpp                    # Base fighter entity and state machine
-│   ├── GameMatch.cpp / .hpp                  # Real-time combat state and HUD
-│   └── [Fighter Subclasses].(cpp/hpp)        # 6 canonical fighter archetypes
-├── 2_Programming_Laboratory_DSA/             # Data Structures & Algorithms (C++)
-│   ├── CO1_to_CO3_DSAManager.cpp             # Practicals 01 to 09 test runner
-│   ├── CO1_Prac01_1D_Arrays_*.hpp            # 1D Array Move Catalog CRUD
-│   ├── CO1_Prac02_2D_Sparse_Matrix_*.hpp     # 2D Sparse Matrix Fast Transpose
-│   ├── CO2_Prac03_to_05_*.hpp                # Singly, Doubly, Circular Linked Lists
-│   ├── CO3_Prac06_to_07_*.hpp                # Stacks, Queues, Prefix/Postfix
-│   ├── CO4_Prac08_Searching_and_Sorting.hpp  # Search & Sort algorithms with metrics
-│   └── CO5_Prac09_Hashing_*.hpp              # Separate Chaining & Linear Probing
-├── 3_Computer_Organization_Architecture/     # COA & Assembly (x86-64 AMD64)
-│   ├── CO1_to_CO4_COAManager.cpp             # Unified COA test runner (CO1 to CO4)
-│   ├── CO1_Prac01_80386_ALU_Simulator.hpp    # 80386 ALU Simulator & status flags
-│   ├── CO4_Prac02_Control_Unit_Decoder.hpp   # Control Unit micro-operation decoder
-│   ├── CO2_Prac03_x86_64_Assembly_*.hpp      # Inline x86-64 Assembly damage engine
-│   └── CO3_Prac04_Algorithmic_*.hpp          # Booth's Algorithm & repne scasb scanner
-├── 4_Object_Oriented_Programming_Java/       # Java OOP, Swing & JDBC Database
-│   ├── bin/                                  # Compiled .class bytecode
-│   ├── lib/                                  # Bundled JDBC Drivers (SQLite & PostgreSQL)
-│   ├── model/, dao/, service/, ui/, testing/ # Full MVC & Database Architecture
-│   ├── Main/CombatManager.java               # OOP match manager & mode switcher
-│   ├── ui/TwoPlayerLoginFrame.java           # Swing dual-player login interface
-│   └── testing/DatabaseAuthTestSuite.java    # Automated Swing/JDBC test suite
-├── website/                                  # Full-Stack Web Platform
-│   ├── backend/                              # Java REST backend (StandaloneWebServer.java)
-│   ├── game-client/                          # HTML5 Canvas 60 FPS fighting game client
-│   ├── database/                             # SQLite, PostgreSQL & Supabase migrations
-│   └── deployment/                           # Dockerfiles, docker-compose, .env.example
-├── screenshots/                              # Genuine screenshots of all modules
-├── scripts/schema.sql                        # Canonical database schema
-├── clash_of_bytes.db                         # Local SQLite database (26 users, 13 matches)
-├── build.bat                                 # Master compiler for all 4 academic modules
-├── run_game.bat                              # Launches C++ OpenGL arcade game
-├── run_website.bat                           # Launches Web platform on port 8080
-├── run_db_gui.bat                            # Launches Java Swing Two-Player DB GUI
-├── run_java.bat                              # Launches Java OOP Combat Manager
-├── run_dsa.bat                               # Launches DSA Practicals runner
-├── run_coa.bat                               # Launches COA Practicals runner
-├── run_java_co4.bat                          # Launches Java CO4 Generics & Files Suite
-├── .gitignore                                # Git ignore configuration
+integrated/
+├── Clash_Of_Bytes/                           # Core Source Code & Runtime Modules
+│   ├── 1_Computer_Graphics/                  # OpenGL C++ 2D Arcade Engine
+│   ├── 2_Programming_Laboratory_DSA/         # Data Structures & Algorithms (C++)
+│   ├── 3_Computer_Organization_Architecture/ # COA & Assembly (x86-64 AMD64)
+│   ├── 4_Object_Oriented_Programming_Java/   # Java OOP, Swing & JDBC Database
+│   ├── website/                              # Full-Stack Web Platform
+│   │   ├── backend/                          # Java REST backend (StandaloneWebServer.java)
+│   │   ├── database/                         # SQLite, PostgreSQL & Supabase migrations
+│   │   ├── deployment/                       # Dockerfiles, docker-compose, nginx.conf
+│   │   ├── frontend/                         # React / Vite web frontend
+│   │   ├── game-client/                      # HTML5 Canvas 60 FPS fighting game client
+│   │   └── test_e2e_supabase_and_features.py # Full-stack E2E verification script
+│   ├── scripts/                              # Helper scripts & SQLite schema
+│   ├── fighters_database.csv                 # Roster data loaded by Java module
+│   ├── supabase.properties                   # Supabase client configuration
+│   ├── build.bat / build_website.bat         # Build scripts
+│   └── run_*.bat                             # Direct module launchers
+├── docs/                                     # Consolidated Documentation & Reports
+│   ├── academic/                             # Academic verification & CO mapping docs
+│   ├── database/                             # Supabase architecture & migration docs
+│   ├── reports/                              # Audit, test, and UI/UX reports
+│   └── website/                              # Web API, architecture & porting docs
+├── screenshots/                              # Single Canonical Screenshots Archive
+│   ├── desktop-opengl/                       # C++ OpenGL arena screenshots
+│   ├── desktop-swing/                        # Java Swing UI screenshots
+│   └── web/                                  # Web arena platform screenshots
+├── .vscode/                                  # Unified VS Code C++ & Java config
+├── .env.example                              # Environment variable template
+├── .gitignore                                # Repository ignore rules
+├── build.bat                                 # Root wrapper -> Clash_Of_Bytes\build.bat
+├── run_auth.bat                              # Supabase Auth Portal (Java Swing)
+├── run_cg.bat                                # CG Practicals runner
+├── run_coa.bat                               # COA Practicals runner
+├── run_db_gui.bat                            # Java Swing Two-Player DB GUI
+├── run_dsa.bat                               # DSA Practicals runner
+├── run_game.bat                              # C++ OpenGL arcade game
+├── run_gui.bat                               # Java Swing Arcade Launcher
+├── run_java.bat                              # Java OOP Combat Manager
+├── run_java_co4.bat                          # Java CO4 Generics & Files Suite
+├── run_website.bat                           # Full-stack Web platform on port 8080
 └── README.md                                 # This documentation file
 ```
+
+### Documentation Index
+- **Academic:** [`docs/academic/`](docs/academic/) — CO mapping, Task 4, COA, and academic verification reports
+- **Database:** [`docs/database/`](docs/database/) — Supabase architecture plan, schema review, integration verification, and match history report
+- **Reports:** [`docs/reports/`](docs/reports/) — Final audit, test report, GitHub prep, UI/UX improvements, and web E2E test report
+- **Website:** [`docs/website/`](docs/website/) — API specification, architecture, project audit, engine porting decision, and transformation report
 
 ---
 
@@ -288,20 +289,17 @@ All genuine screenshots are preserved in the [`screenshots/`](screenshots/) dire
 
 | Module / Screen | Preview File | Description |
 | :--- | :--- | :--- |
-| **C++ OpenGL Game** | [`screenshot_cg_task4.png`](screenshots/screenshot_cg_task4.png) | 60 FPS Win32 OpenGL combat arena with Gouraud lighting and health bars |
-| **Swing Main Menu** | [`screenshot_ui_main_menu.png`](screenshots/screenshot_ui_main_menu.png) | Central command hub linking all 6 UI screens, 3 game engines, and test suites |
-| **Swing Dual Login** | [`screenshot_ui_login.png`](screenshots/screenshot_ui_login.png) | Two-Player side-by-side database authentication window with quick fills |
-| **Swing Character Select** | [`screenshot_ui_character_select.png`](screenshots/screenshot_ui_character_select.png) | 6-character roster selection with stats comparison and top navigation |
-| **Swing Player Dashboard** | [`screenshot_ui_player_dashboard.png`](screenshots/screenshot_ui_player_dashboard.png) | Player career record, win rate, and interactive player switcher dropdown |
-| **Swing Match History** | [`screenshot_ui_match_history.png`](screenshots/screenshot_ui_match_history.png) | JTable match archive with database telemetry, search filter, and no truncation |
-| **Swing Leaderboard** | [`screenshot_ui_leaderboard.png`](screenshots/screenshot_ui_leaderboard.png) | Tournament standings with Gold, Silver, and Bronze podium medal highlights |
-| **Web Arena Home** | [`screenshot_web_home.png`](screenshots/screenshot_web_home.png) | Public web landing page and canonical fighter cards |
-| **Web Dual Authentication**| [`screenshot_web_auth.png`](screenshots/screenshot_web_auth.png) | Side-by-side web login panels with mutual exclusion and quick-fill buttons |
-| **Web Character Select** | [`screenshot_web_select.png`](screenshots/screenshot_web_select.png) | 6-fighter roster cards, stat gauges, and lock-in readiness badges |
-| **Web Combat Arena** | [`screenshot_web_play.png`](screenshots/screenshot_web_play.png) | 60 FPS HTML5 Canvas combat with standardized controls, shields, and lag HP |
-| **Web Career Dashboard** | [`screenshot_web_dashboard.png`](screenshots/screenshot_web_dashboard.png) | 8-metric career statistics and character usage breakdown |
-| **Web Match History** | [`screenshot_web_history.png`](screenshots/screenshot_web_history.png) | Full battle archive with round results and telemetry |
-| **Web Global Leaderboard** | [`screenshot_web_leaderboard.png`](screenshots/screenshot_web_leaderboard.png) | Ranked player standings sorted by victories and score |
+| **C++ OpenGL Game** | [`screenshot_cg_task4.png`](screenshots/desktop-opengl/screenshot_cg_task4.png) | 60 FPS Win32 OpenGL combat arena with Gouraud lighting and health bars |
+| **OpenGL Dojo Arena** | [`screenshot_dojo.png`](screenshots/desktop-opengl/screenshot_dojo.png) | Dojo Practice Arena tutorial mode with coaching overlays |
+| **OpenGL Mansion (Tutorial)** | [`screenshot_mansion.png`](screenshots/desktop-opengl/screenshot_mansion.png) | Victorian Mansion battle arena with tutorial guides and clipping zone |
+| **OpenGL Mansion (Real Fight)** | [`screenshot_mansion_realfight.png`](screenshots/desktop-opengl/screenshot_mansion_realfight.png) | Victorian Mansion arena in clean Real Fight mode |
+| **Swing Main Menu** | [`screenshot_ui_main_menu.png`](screenshots/desktop-swing/screenshot_ui_main_menu.png) | Central command hub linking all 6 UI screens, 3 game engines, and test suites |
+| **Swing Dual Login** | [`screenshot_ui_login.png`](screenshots/desktop-swing/screenshot_ui_login.png) | Two-Player side-by-side database authentication window with quick fills |
+| **Swing Character Select** | [`screenshot_ui_character_select.png`](screenshots/desktop-swing/screenshot_ui_character_select.png) | 6-character roster selection with stats comparison and top navigation |
+| **Swing Player Dashboard** | [`screenshot_ui_player_dashboard.png`](screenshots/desktop-swing/screenshot_ui_player_dashboard.png) | Player career record, win rate, and interactive player switcher dropdown |
+| **Swing Match History** | [`screenshot_ui_match_history.png`](screenshots/desktop-swing/screenshot_ui_match_history.png) | JTable match archive with database telemetry, search filter, and no truncation |
+| **Swing Leaderboard** | [`screenshot_ui_leaderboard.png`](screenshots/desktop-swing/screenshot_ui_leaderboard.png) | Tournament standings with Gold, Silver, and Bronze podium medal highlights |
+| **Web Arena Home** | [`screenshot_web_home.png`](screenshots/web/screenshot_web_home.png) | Public web landing page and canonical fighter cards |
 
 ---
 

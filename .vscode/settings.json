@@ -14,5 +14,17 @@
     "C:/msys64/ucrt64/include/c++/16.1.0/x86_64-w64-mingw32"
   ],
   "java.compile.nullAnalysis.mode": "automatic",
-  "java.configuration.updateBuildConfiguration": "interactive"
+  "java.configuration.updateBuildConfiguration": "interactive",
+  "java.project.sourcePaths": [
+    "Clash_Of_Bytes/4_Object_Oriented_Programming_Java"
+  ],
+  "java.project.outputPath": "Clash_Of_Bytes/4_Object_Oriented_Programming_Java/bin",
+  "java.project.referencedLibraries": [
+    "Clash_Of_Bytes/4_Object_Oriented_Programming_Java/lib/**/*.jar"
+  ],
+  "code-runner.clearPreviousOutput": true,
+  "code-runner.saveFileBeforeRun": true,
+  "code-runner.executorMap": {
+    "java": "powershell -NoProfile -ExecutionPolicy Bypass -File \"${workspaceFolder}/Clash_Of_Bytes/scripts/run_java_file.ps1\" -FilePath \"$fullFileName\""
+  }
 }
